@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiagent Feature Identification - Inventory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="logo">AIIB</div>
+      <div>
+        <div>Risk Management</div>
+        <div style="font-size:12px; opacity:0.9">Platform</div>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="circle-icon">⚙️</div>
+      <div class="circle-icon">🔔</div>
+      <div class="circle-icon">👤</div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <h4>Risk Management</h4>
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="#"><span class="icon">📊</span>Risk Management DashBoards</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><span class="icon">📑</span>Risk Management Reports</a></li>
+      </ul>
+      <h4>Risk Application</h4>
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="#"><span class="icon">📈</span>Scorecard</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><span class="icon">⚙️</span>Risk App Configuration</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#"><span class="icon">🤖</span>Multiagent Inventory</a></li>
+      </ul>
+      <h4>Data Management</h4>
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="#"><span class="icon">🧪</span>Data Quality</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><span class="icon">📜</span>Data Quality Check Rules</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><span class="icon">📄</span>Data Quality Check Result</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><span class="icon">➕</span>Supplement Template Management</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="content">
+        <div class="breadcrumb">Risk Application / Multiagent / Feature Inventory</div>
+        <div class="page-head">
+          <div class="page-title">Multiagent Feature Identification - Inventory <span class="badge">Preview</span></div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" id="downloadBtn">⬇️ Download</button>
+            <button class="btn btn-primary" id="newBtn" disabled title="Coming soon">＋ New</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label for="projectIdInput">Project ID</label>
+              <input id="projectIdInput" type="text" placeholder="e.g., PRJ-1001">
+            </div>
+            <div class="filter-group">
+              <label for="projectNameInput">Project Name</label>
+              <input id="projectNameInput" type="text" placeholder="Partial match supported">
+            </div>
+            <div class="filter-group">
+              <label for="stageSelect">Current Project Stage</label>
+              <select id="stageSelect">
+                <option value="">All</option>
+                <option value="Idea">Idea</option>
+                <option value="Assessment">Assessment</option>
+                <option value="Due Diligence">Due Diligence</option>
+                <option value="Approval">Approval</option>
+                <option value="Monitoring">Monitoring</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="dateFrom">Note Generation Date (from)</label>
+              <input id="dateFrom" type="date">
+            </div>
+            <div class="filter-group">
+              <label for="dateTo">Note Generation Date (to)</label>
+              <input id="dateTo" type="date">
+            </div>
+            <div class="filter-group">
+              <label for="statusSelect">Run Status</label>
+              <select id="statusSelect">
+                <option value="">All</option>
+                <option value="Draft">Draft</option>
+                <option value="Generated">Generated</option>
+                <option value="Failed">Failed</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-secondary" id="resetBtn">Reset</button>
+            <button class="btn btn-primary" id="searchBtn">Search</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="inventory-table" id="inventoryTable">
+              <thead>
+                <tr>
+                  <th data-sort="projectId">Project ID</th>
+                  <th data-sort="projectName">Project Name</th>
+                  <th data-sort="stage">Current Project Stage</th>
+                  <th data-sort="noteGeneratedAt">Note Generation Date</th>
+                  <th>Run Version</th>
+                  <th>Generated By</th>
+                  <th>Project Document</th>
+                  <th>PD Review Report</th>
+                  <th>Feedback</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" style="display:none;">No runs found. Adjust filters and try again.</div>
+          </div>
+
+          <div class="pagination">
+            <div id="pageInfo">Showing 0 of 0</div>
+            <div class="page-controls">
+              <button class="btn btn-ghost" id="prevPage">◀</button>
+              <span>Page</span>
+              <input id="pageInput" type="number" min="1" value="1">
+              <span id="pageTotal">/ 1</span>
+              <button class="btn btn-ghost" id="nextPage">▶</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="note">* This static mock demonstrates layout and interaction patterns matching the existing RMP table/filter style. Integrate with live APIs for production.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="feedbackModal">
+    <div class="modal">
+      <header>
+        <h3>Add Feedback - Multiagent Result</h3>
+        <button class="close-btn" id="closeModal">×</button>
+      </header>
+      <div class="body">
+        <div class="field">
+          <label>Project ID</label>
+          <input id="fbProjectId" type="text" readonly>
+        </div>
+        <div class="field">
+          <label>Project Name</label>
+          <input id="fbProjectName" type="text" readonly>
+        </div>
+        <div class="field">
+          <label>Run Version</label>
+          <input id="fbRunVersion" type="text" readonly>
+        </div>
+        <div class="field">
+          <label>User Name</label>
+          <input id="fbUserName" type="text" readonly>
+        </div>
+        <div class="field">
+          <label>User Email</label>
+          <input id="fbUserEmail" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="fbTeam">Function/Team <span class="tag">Required</span></label>
+          <select id="fbTeam" required>
+            <option value="">Select team</option>
+            <option value="RM">Risk Management</option>
+            <option value="CR">Credit Risk</option>
+            <option value="OR">Operational Risk</option>
+            <option value="IT">IT Platform</option>
+            <option value="DS">Data Science</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fbType">Feedback Type</label>
+          <select id="fbType">
+            <option value="">Select</option>
+            <option>Bug</option>
+            <option>Missing Risk</option>
+            <option>False Positive</option>
+            <option>Enhancement</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column: span 2;">
+          <label for="fbComment">Comments <span class="tag">10 - 2000 chars</span></label>
+          <textarea id="fbComment" placeholder="Share your findings"></textarea>
+        </div>
+      </div>
+      <footer>
+        <button class="btn btn-ghost" id="cancelModal">Cancel</button>
+        <button class="btn btn-primary" id="submitFeedback">Submit</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Feedback submitted</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
